@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vijayavarshini S | ECU Hardware & Embedded Systems Engineer</title>
+<meta name="description" content="Portfolio of Vijayavarshini S. B.Tech ECE, Pondicherry University. Specializing in automotive ECU hardware design, embedded firmware, BMS modeling, and RF/EMC engineering.">
+<link rel="canonical" href="https://vijayavarshini.me/">
+<meta property="og:title" content="Vijayavarshini S | ECU Hardware & Embedded Systems Engineer">
+<meta property="og:description" content="Automotive ECU hardware design, low-level firmware, battery management systems, and RF signal integrity.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#090d14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23090d14'/><text x='50' y='68' font-size='56' font-family='monospace' font-weight='700' text-anchor='middle' fill='%232563eb'>VS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090d14;
+  --surface: #0f1523;
+  --surface-alt: #141c2e;
+  --surface-hover: #19243a;
+  --border: #1e293b;
+  --border-light: #2d3d56;
+  --text-main: #e2e8f0;
+  --text-muted: #8b9bb4;
+  --accent: #2563eb;
+  --accent-glow: rgba(37, 99, 235, 0.15);
+  --accent-cyan: #0284c7;
+  --status-green: #10b981;
+  --grid-line: rgba(255, 255, 255, 0.025);
+  --sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: 
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0;
+  color: var(--text-main);
+  font: 400 15px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-cyan); text-decoration: none; text-underline-offset: 3px; transition: color 0.15s ease; }
+a:hover { color: #38bdf8; text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--text-main);
+  color: var(--bg);
+  padding: 8px 14px;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 13px;
+  z-index: 100;
+}
+.skip:focus { left: 8px; }
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 72px;
+}
+aside {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  padding: 56px 0 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.profile h1 {
+  font-size: 25px;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.profile .role {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 4px 10px;
+  font: 500 11.5px var(--mono);
+  color: #34d399;
+  border-radius: 2px;
+}
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--status-green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--status-green);
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+.profile .meta {
+  margin: 16px 0 0;
+  font: 400 12.5px/1.6 var(--mono);
+  color: var(--text-muted);
+  border-left: 2px solid var(--border-light);
+  padding-left: 10px;
+}
+nav ul {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  padding: 7px 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: var(--mono);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+nav a::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  margin-right: 0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+nav a:hover, nav a.active {
+  color: var(--text-main);
+  text-decoration: none;
+  padding-left: 8px;
+}
+nav a.active {
+  color: #60a5fa;
+  font-weight: 600;
+}
+nav a.active::before, nav a:hover::before {
+  width: 12px;
+  margin-right: 8px;
+}
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.links a {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.links a:hover {
+  color: var(--text-main);
+  text-decoration: none;
+  transform: translateX(3px);
+}
+main { padding: 56px 0 88px; }
+section { padding: 0 0 64px; }
+section + section { padding-top: 64px; border-top: 1px solid var(--border); }
+h2 {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  color: #60a5fa;
+  margin: 0 0 28px;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.lead {
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+  color: var(--text-main);
+}
+.sub {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 16px;
+  max-width: 44em;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 26px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card:last-child { margin-bottom: 0; }
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-light);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(37, 99, 235, 0.1);
+}
+.card-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(450px circle at var(--x, -500px) var(--y, -500px), var(--accent-glow), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover .card-spotlight { opacity: 1; }
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.card h3 {
+  font-size: 17.5px;
+  line-height: 1.35;
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.card-meta {
+  font: 400 12px/1.4 var(--mono);
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+.card p {
+  margin: 10px 0 16px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+dl.specs {
+  margin: 16px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+}
+dl.specs div {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  padding: 8.5px 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+}
+dl.specs div:hover {
+  background: rgba(255, 255, 255, 0.015);
+}
+dt {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+dd {
+  margin: 0;
+  color: var(--text-main);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font: 400 11.5px/1 var(--mono);
+  padding: 5px 8px;
+  border-radius: 2px;
+  transition: border-color 0.15s ease;
+}
+.tags li:hover {
+  border-color: var(--border-light);
+}
+ul.details {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+ul.details li { margin-bottom: 7px; line-height: 1.6; }
+ul.details li strong { color: var(--text-main); font-weight: 500; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px 40px;
+}
+.skills-group h3 {
+  font: 600 12.5px var(--mono);
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin: 0 0 12px;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+.skills-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skills-group li {
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.skills-group li strong { color: var(--text-main); font-weight: 500; }
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 0;
+  font: 400 12.5px var(--mono);
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  aside {
+    position: static;
+    height: auto;
+    padding: 40px 0 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 20px 0;
+  }
+  nav a { padding: 4px 0; }
+  nav a.active { padding-left: 0; }
+  nav a::before { display: none; }
+  .links { flex-direction: row; flex-wrap: wrap; gap: 12px 20px; }
+  main { padding-top: 40px; }
+  dl.specs div { grid-template-columns: 1fr; gap: 4px; }
+  .skills-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="layout">
+
+<aside>
+  <div class="profile">
+    <h1>Vijayavarshini S</h1>
+    <p class="role">ECU Hardware & Embedded Systems Engineer</p>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>SYSTEM READY / TIER-1 FOCUS</span>
+    </div>
+    <p class="meta">B.Tech Electronics & Communication<br>Pondicherry University | CGPA: 8.39</p>
+    <nav aria-label="Page Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#hardware">ECU Hardware</a></li>
+        <li><a href="#projects">Embedded & Controls</a></li>
+        <li><a href="#experience">Industry Experience</a></li>
+        <li><a href="#research">RF & EMC Research</a></li>
+        <li><a href="#skills">Technical Competencies</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="links">
+    <a href="https://github.com/Vijayavarshini-S" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+    <a href="https://www.linkedin.com/in/vijayavarshini-seetharaman-871777366" target="_blank" rel="noopener noreferrer">LinkedIn &rarr;</a>
+    <a href="mailto:24btecepy0027@pondiuni.ac.in">24btecepy0027@pondiuni.ac.in &rarr;</a>
+  </div>
+</aside>
+
+<main id="main">
+
+<section id="about" class="reveal">
+  <h2>Engineering Focus</h2>
+  <p class="lead">Design and validation of automotive ECU hardware, low-level microcontroller drivers, and battery control systems.</p>
+  <p class="sub">Undergraduate engineer specialized in electronics hardware design and embedded C. Core technical domains include automotive power stage protection, CAN/CAN-FD physical layers, battery management digital twins (MBD), and electromagnetic simulation for RF and EMI suppression. Targeting ECU hardware and firmware development roles at Tier-1 automotive and industrial engineering firms.</p>
+</section>
+
+<section id="hardware" class="reveal">
+  <h2>Hardware & Board Design</h2>
+
+  <article class="card">
+    <div class="card-spotlight"></div>
+    <div class="card-header">
+      <h3>Automotive Sensor Node & CAN Physical Layer</h3>
+      <span class="card-meta">KiCad | Discrete Electronics</span>
+    </div>
+    <p>Hardware schematic and PCB layout for an automotive environment sensor module running on a 12V vehicle battery net. Engineered to endure transients and prevent signal degradation on the differential bus.</p>
+    <dl class="specs">
+      <div>
+        <dt>Input Protection</dt>
+        <dd>P-channel MOSFET reverse-polarity circuit and unidirectional TVS diode clamp rated for ISO 7637-2 Pulse 2a transients.</dd>
+      </div>
+      <div>
+        <dt>Power Regulation</dt>
+        <dd>Wide-input buck stage step-down to 5V rail for transceiver, followed by low-noise LDO to 3.3V for MCU domain.</dd>
+      </div>
+      <div>
+        <dt>Bus Interface</dt>
+        <dd>CAN-FD PHY using split termination (2x 60 Ohm with 4.7nF to GND), common-mode choke, and low-capacitance ESD protection array.</dd>
+      </div>
+      <div>
+        <dt>Analog Conditioning</dt>
+        <dd>Second-order RC low-pass anti-aliasing filters with rail-to-rail BAT54S Schottky clamping on all ADC sensor lines.</dd>
+      </div>
+    </dl>
+    <ul class="tags">
+      <li>Automotive Power</li>
+      <li>CAN-FD PHY</li>
+      <li>TVS Clamping</li>
+      <li>KiCad Schematic</li>
+      <li>ISO 7637-2</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-spotlight"></div>
+    <div class="card-header">
+      <h3>Low-Side Gate Drive & Power Switching Stage</h3>
+      <span class="card-meta">Avionics Hardware | Discrete MOSFETs</span>
+    </div>
+    <p>Four-channel discrete power stage designed for 716 brushed coreless motors, optimized for thermal performance and minimal switching losses under inductive loads.</p>
+    <dl class="specs">
+      <div>
+        <dt>Switching Topology</dt>
+        <dd>Discrete N-channel logic-level MOSFETs rated for 30V Vds, driven directly from 3.3V microcontroller PWM outputs.</dd>
+      </div>
+      <div>
+        <dt>Inductive Clamping</dt>
+        <dd>Schottky freewheeling flyback diodes placed close to terminal lugs to snub motor inductive turn-off spikes.</dd>
+      </div>
+      <div>
+        <dt>Gate Drive Tuning</dt>
+        <dd>Calculated gate series resistors (Rg) to manage gate charge (Qg) charging currents, dampening ringing and EMI.</dd>
+      </div>
+      <div>
+        <dt>Thermal & Grounding</dt>
+        <dd>Dedicated copper thermal pours on GND plane; physical separation between high-current power GND and analog sensor GND.</dd>
+      </div>
+    </dl>
+    <ul class="tags">
+      <li>Gate Drive Design</li>
+      <li>MOSFET Thermal Design</li>
+      <li>Flyback Snubbing</li>
+      <li>Ground Separation</li>
+    </ul>
+  </article>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>Embedded Firmware & Controls</h2>
+
+  <article class="card">
+    <div class="card-spotlight"></div>
+    <div class="card-header">
+      <h3>3S1P Li-ion BMS Digital Twin with Balancing Logic</h3>
+      <span class="card-meta">MATLAB & Simulink R2026a | Simscape Battery</span>
+    </div>
+    <p>Model-Based Design of a complete Battery Management System implementing equivalent circuit modeling (ECM), State of Charge (SOC) estimation, and passive cell balancing.</p>
+    <dl class="specs">
+      <div>
+        <dt>SOC Estimation</dt>
+        <dd>Coulomb counting integrated with resting open-circuit voltage (OCV-SOC) lookup tables to cancel drift.</dd>
+      </div>
+      <div>
+        <dt>Balancing Logic</dt>
+        <dd>Hysteresis-based controller driving passive bleed-resistor shunts to equalize pack delta voltages during charging.</dd>
+      </div>
+      <div>
+        <dt>Thermal Modeling</dt>
+        <dd>Coupled thermal block simulating cell internal temperature rises under continuous dynamic current loads.</dd>
+      </div>
+    </dl>
+    <ul class="tags">
+      <li>Simulink</li>
+      <li>Model-Based Design</li>
+      <li>BMS Algorithms</li>
+      <li>Equivalent Circuit</li>
+      <li>State Estimation</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-spotlight"></div>
+    <div class="card-header">
+      <h3>Flight Controller Firmware & Sensor Driver</h3>
+      <span class="card-meta">ESP32-C3 RISC-V | Embedded C</span>
+    </div>
+    <p>Bare-metal and RTOS-based flight stabilization firmware developed on a RISC-V core with register-level sensor interfacing.</p>
+    <dl class="specs">
+      <div>
+        <dt>Bus Interfacing</dt>
+        <dd>Configured hardware SPI peripheral for MPU6500 6-axis IMU communication at 1 MHz, utilizing data-ready interrupts.</dd>
+      </div>
+      <div>
+        <dt>Signal Processing</dt>
+        <dd>Raw gyroscope and accelerometer data processed through discrete complementary filters for roll and pitch estimation.</dd>
+      </div>
+      <div>
+        <dt>Fault Mitigation</dt>
+        <dd>Task execution watchdog, battery low-voltage threshold shutdown, and signal-loss motor disarm sequence.</dd>
+      </div>
+    </dl>
+    <ul class="tags">
+      <li>RISC-V</li>
+      <li>SPI Driver</li>
+      <li>Hardware Interrupts</li>
+      <li>Watchdog Configuration</li>
+      <li>Embedded C</li>
+    </ul>
+  </article>
+</section>
+
+<section id="experience" class="reveal">
+  <h2>Industry Experience</h2>
+
+  <article class="card">
+    <div class="card-spotlight"></div>
+    <div class="card-header">
+      <h3>Embedded Systems Intern | Whirlpool of India Pvt Ltd</h3>
+      <span class="card-meta">Jun 2026 to Jul 2026 | Puducherry</span>
+    </div>
+    <ul class="details">
+      <li><strong>Hardware Timer Routines:</strong> Implemented interrupt-driven input capture using ESP32 hardware timers to monitor digital frequency signals with microsecond accuracy.</li>
+      <li><strong>Drive Logic Verification:</strong> Analyzed appliance motor control cycles across washing machine operational profiles, documenting trigger sequences and state changes.</li>
+      <li><strong>Hardware Bench Testing:</strong> Performed electrical parameter validation on test benches, isolating timing jitter and verifying controller duty cycles under load constraints.</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-spotlight"></div>
+    <div class="card-header">
+      <h3>Embedded Systems Intern | Atal Incubation Centre</h3>
+      <span class="card-meta">Jan 2026 to Apr 2026 | Puducherry</span>
+    </div>
+    <ul class="details">
+      <li><strong>Firmware & Bring-Up:</strong> Flashed custom controller boards, verified pin multiplexing, and initialized peripheral registers on development targets.</li>
+      <li><strong>Hardware Troubleshooting:</strong> Used multimeters and logic probes to diagnose board defects, track trace continuity, and calibrate analog sensor inputs.</li>
+      <li><strong>Actuator Control:</strong> Interfaced stepper driver control lines (STEP/DIR) to verify micro-stepping resolution and thermal dissipation under sustained actuation.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="research" class="reveal">
+  <h2>Electromagnetic & RF Research</h2>
+
+  <article class="card">
+    <div class="card-spotlight"></div>
+    <div class="card-header">
+      <h3>Metamaterial Absorber for EMI & Radar Cross Section Reduction</h3>
+      <span class="card-meta">CST Microwave Studio | Research Proposal</span>
+    </div>
+    <p>Electromagnetic design of a sub-wavelength, polarization-insensitive absorber for EMI suppression in high-frequency automotive and defense electronics.</p>
+    <dl class="specs">
+      <div>
+        <dt>Frequency Band</dt>
+        <dd>X-band (8.0 to 10.0 GHz) center targeting critical radar and communication bands.</dd>
+      </div>
+      <div>
+        <dt>Absorptivity</dt>
+        <dd>Above 90% power absorption across bandwidth; peaks at 99.2% via input impedance matching (Zeff to Z0 = 377 Ohm).</dd>
+      </div>
+      <div>
+        <dt>Substrate Physics</dt>
+        <dd>Standard lossy FR-4 dielectric (dielectric constant 4.4, loss tangent 0.02) backed with continuous 0.035 mm copper ground plane (S21 = 0).</dd>
+      </div>
+      <div>
+        <dt>EMC Relevance</dt>
+        <dd>Demonstrates application of S-parameter analysis, transmission line models, and planar shielding techniques directly applicable to PCB EMC suppression.</dd>
+      </div>
+    </dl>
+    <ul class="tags">
+      <li>CST Microwave Studio</li>
+      <li>S-Parameters</li>
+      <li>Impedance Matching</li>
+      <li>EMC Shielding</li>
+      <li>RF Modeling</li>
+    </ul>
+  </article>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Technical Competencies</h2>
+  <div class="skills-grid">
+    <div class="skills-group">
+      <h3>Hardware & Circuit Design</h3>
+      <ul>
+        <li><strong>EDA & Simulation:</strong> KiCad, Proteus VSM, SPICE</li>
+        <li><strong>Power Topologies:</strong> Buck Regulators, LDOs, Gate Drivers</li>
+        <li><strong>Protection Design:</strong> TVS Diodes, Reverse Polarity, Snubbers</li>
+        <li><strong>Testing Equipment:</strong> Digital Oscilloscopes, Logic Analyzers</li>
+        <li><strong>Standards Knowledge:</strong> ISO 7637-2, IPC-2221 spacing basics</li>
+      </ul>
+    </div>
+    <div class="skills-group">
+      <h3>Embedded Firmware & Protocols</h3>
+      <ul>
+        <li><strong>Languages:</strong> Embedded C (MISRA C concepts), C++, Assembly</li>
+        <li><strong>Communication Buses:</strong> CAN / CAN-FD, SPI, I2C, UART</li>
+        <li><strong>Microcontrollers:</strong> ARM Cortex-M (basics), ESP32 / RISC-V, 8051</li>
+        <li><strong>Low-Level Drivers:</strong> Timers, PWM generation, ADC sampling, WDT</li>
+        <li><strong>Firmware Tools:</strong> ESP-IDF, GCC Toolchain, GDB, Git</li>
+      </ul>
+    </div>
+    <div class="skills-group">
+      <h3>Controls & System Modeling</h3>
+      <ul>
+        <li><strong>Simulation Suites:</strong> MATLAB, Simulink, Simscape Battery</li>
+        <li><strong>Control Techniques:</strong> PID Control, Hysteresis Controllers</li>
+        <li><strong>Battery Systems:</strong> Equivalent Circuit Modeling (ECM), SOC Estimation</li>
+        <li><strong>MBD Concepts:</strong> Plant modeling, closed-loop simulation</li>
+      </ul>
+    </div>
+    <div class="skills-group">
+      <h3>Electromagnetics & RF</h3>
+      <ul>
+        <li><strong>Field Solvers:</strong> CST Microwave Studio (Frequency Domain)</li>
+        <li><strong>Signal Concepts:</strong> S-Parameters (S11, S21), Impedance Matching</li>
+        <li><strong>Board Layout:</strong> Ground return paths, parasitic reduction, EMI suppression</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact</h2>
+  <p class="lead">Available for ECU Hardware and Embedded Systems roles.</p>
+  <p class="sub">
+    Direct email: <a href="mailto:24btecepy0027@pondiuni.ac.in">24btecepy0027@pondiuni.ac.in</a><br>
+    Location: Puducherry, India
+  </p>
+</section>
+
+<footer>
+  <span>Vijayavarshini S &bull; Hardware & Embedded Systems Portfolio</span>
+  <span style="font-size: 11px;">SPEC REVISION 2026.4</span>
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  // 1. Interactive Card Spotlight Effect
+  var cards = document.querySelectorAll('.card');
+  cards.forEach(function(card){
+    card.addEventListener('mousemove', function(e){
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      card.style.setProperty('--x', x + 'px');
+      card.style.setProperty('--y', y + 'px');
+    });
+  });
+
+  // 2. Staggered Scroll-Reveal Animation
+  var reveals = document.querySelectorAll('.reveal');
+  var revealObserver = new IntersectionObserver(function(entries, observer){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+
+  reveals.forEach(function(el){ revealObserver.observe(el); });
+
+  // 3. Section Navigation Spy
+  var navLinks = [].slice.call(document.querySelectorAll('nav a'));
+  var sections = {};
+  navLinks.forEach(function(link){
+    var id = link.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(el) sections[id] = { link: link, elem: el };
+  });
+
+  var navObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        navLinks.forEach(function(a){ a.classList.remove('active'); });
+        if(sections[entry.target.id]){
+          sections[entry.target.id].link.classList.add('active');
+        }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  Object.keys(sections).forEach(function(id){
+    navObserver.observe(sections[id].elem);
+  });
+})();
+</script>
+</body>
+</html>
