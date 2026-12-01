@@ -415,8 +415,8 @@ footer {
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Embedded &amp; Industrial IoT</a></li>
         <li><a href="#hardware">Hardware &amp; PCB Design</a></li>
-        <li><a href="#experience">Experience &amp; Education</a></li>
-        <li><a href="#achievements">Competitions &amp; Research</a></li>
+        <li><a href="#experience">Industrial Experience</a></li>
+        <li><a href="#academic">Academic &amp; Competitions</a></li>
         <li><a href="#skills">Technical Competencies</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -434,7 +434,7 @@ footer {
 <section id="about" class="reveal">
   <h2>Engineering Focus</h2>
   <p class="lead">Building reliable embedded firmware, industrial condition-monitoring systems, and robust sensor hardware.</p>
-  <p class="sub">Electronics and Communication Engineering undergraduate at Pondicherry University focused on practical embedded systems development, industrial automation protocols, real-time sensor signal processing, and automotive PCB design. Experienced in taking projects from microcontroller firmware and digital filtering to live telemetry dashboards and four-layer hardware layouts. Actively seeking embedded systems and industrial electronics internships.</p>
+  <p class="sub">Electronics and Communication Engineering undergraduate at Pondicherry University focused on embedded systems, industrial automation protocols, real-time sensor signal processing, and automotive PCB design. Actively seeking embedded systems and industrial electronics internships.</p>
 </section>
 
 <section id="projects" class="reveal">
@@ -446,23 +446,15 @@ footer {
       <h3>Industrial Vibration &amp; Attitude Monitoring System</h3>
       <span class="card-meta">ESP32-WROOM-32 | MPU6500 | Modbus TCP</span>
     </div>
-    <p>IoT-enabled machine condition monitoring system designed for predictive maintenance and rotating machinery supervision. Continuously measures equipment vibration and 3D orientation, exposing live telemetry to both industrial automation networks and remote operators.</p>
+    <p>IoT condition-monitoring node for rotating machinery that tracks vibration severity and 3D orientation in real time, exposing telemetry to PLC/SCADA networks and remote operators.</p>
     <dl class="specs">
       <div>
-        <dt>Sensor &amp; Attitude</dt>
-        <dd>Acquires 3-axis accelerometer and gyroscope data from MPU6500 over I2C with startup gyro calibration; runs Madgwick AHRS sensor fusion for roll, pitch, and yaw estimation.</dd>
+        <dt>Processing &amp; DSP</dt>
+        <dd>6-axis I2C acquisition with gyro calibration, Madgwick AHRS attitude estimation, high-pass gravity filtering, and sliding-window RMS vibration analysis.</dd>
       </div>
       <div>
-        <dt>Vibration Extraction</dt>
-        <dd>Applies a digital high-pass filter to strip static gravity and low-frequency drift, computing sliding-window RMS vibration intensity against configurable thresholds.</dd>
-      </div>
-      <div>
-        <dt>Industrial &amp; Web Telemetry</dt>
-        <dd>Publishes real-time metrics to Modbus TCP holding registers for PLC/SCADA integration alongside a hosted HTTP/JSON live web dashboard with automatic Wi-Fi recovery.</dd>
-      </div>
-      <div>
-        <dt>Remote Alerting</dt>
-        <dd>Triggers instant push notifications via ntfy whenever vibration levels cross abnormal operating thresholds.</dd>
+        <dt>Telemetry &amp; Alerts</dt>
+        <dd>Modbus TCP holding registers, live HTTP/JSON web dashboard with Wi-Fi auto-reconnect, and ntfy threshold push alerts.</dd>
       </div>
     </dl>
     <ul class="tags">
@@ -471,7 +463,6 @@ footer {
       <li>Madgwick AHRS</li>
       <li>High-Pass &amp; RMS DSP</li>
       <li>ESP32 WebServer</li>
-      <li>Predictive Maintenance</li>
     </ul>
   </article>
 
@@ -481,19 +472,15 @@ footer {
       <h3>Real-Time Motion Signal Processing &amp; Visualization System</h3>
       <span class="card-meta">ESP32-WROOM-32 | MPU9250 | Real-Time DSP</span>
     </div>
-    <p>Embedded digital signal processing platform built to transform noisy raw inertial measurements into clean time- and frequency-domain motion metrics, streamed over Wi-Fi to a live browser waveform monitor.</p>
+    <p>Embedded DSP platform that cleans noisy 3-axis inertial data in real time and streams raw/filtered waveforms over Wi-Fi to a browser dashboard.</p>
     <dl class="specs">
       <div>
-        <dt>Signal Conditioning</dt>
-        <dd>Samples X, Y, and Z motion channels on the ESP32 and applies discrete-time digital filtering to suppress sensor noise and jitter in real time.</dd>
+        <dt>Signal Analysis</dt>
+        <dd>Discrete-time noise filtering, RMS motion intensity calculation, and Fast Fourier Transform (FFT) spectral analysis.</dd>
       </div>
       <div>
-        <dt>Time &amp; Frequency DSP</dt>
-        <dd>Computes RMS motion intensity alongside Fast Fourier Transform (FFT) spectral analysis to identify dominant vibration frequencies.</dd>
-      </div>
-      <div>
-        <dt>Live Visualization</dt>
-        <dd>Streams raw and filtered waveforms simultaneously to a responsive HTML/CSS/JavaScript dashboard over Wi-Fi for immediate visual comparison.</dd>
+        <dt>Visualization</dt>
+        <dd>Live HTML/CSS/JavaScript waveform monitor comparing raw and filtered signals wirelessly.</dd>
       </div>
     </dl>
     <ul class="tags">
@@ -502,7 +489,6 @@ footer {
       <li>Digital Filtering</li>
       <li>FFT Analysis</li>
       <li>RMS Calculation</li>
-      <li>Live Telemetry UI</li>
     </ul>
   </article>
 
@@ -512,19 +498,11 @@ footer {
       <h3>3S1P Li-ion BMS Model with Passive Cell Balancing</h3>
       <span class="card-meta">MATLAB &amp; Simulink R2026a | Simscape Battery</span>
     </div>
-    <p>Simulation model of a 3-cell Lithium-ion Battery Management System covering State-of-Charge (SOC) estimation, passive cell balancing, and thermal response under dynamic load profiles.</p>
+    <p>Battery Management System simulation implementing SOC estimation, passive bleed-resistor balancing, and thermal modeling under dynamic load profiles.</p>
     <dl class="specs">
       <div>
-        <dt>SOC Estimation</dt>
-        <dd>Combines Coulomb counting with open-circuit voltage (OCV-SOC) lookup correction to track cell charge accurately without long-term drift.</dd>
-      </div>
-      <div>
-        <dt>Balancing Control</dt>
-        <dd>Hysteresis-based controller switching bleed resistors to equalize voltage spread across series cells during charge cycles.</dd>
-      </div>
-      <div>
-        <dt>Thermal &amp; Load Response</dt>
-        <dd>Models cell internal resistance heating and voltage behavior across pulsed current profiles.</dd>
+        <dt>Control &amp; Estimation</dt>
+        <dd>Coulomb counting with OCV-SOC lookup correction and hysteresis-based cell balancing across series cells.</dd>
       </div>
     </dl>
     <ul class="tags">
@@ -532,7 +510,6 @@ footer {
       <li>Battery Management</li>
       <li>SOC Estimation</li>
       <li>Cell Balancing</li>
-      <li>System Modeling</li>
     </ul>
   </article>
 </section>
@@ -546,23 +523,15 @@ footer {
       <h3>Automotive Sensor Node &amp; CAN-FD Physical Layer ECU</h3>
       <span class="card-meta">KiCad 10.0 | 4-Layer PCB | Automotive 12V</span>
     </div>
-    <p>Modular automotive electronic control unit (ECU) designed to interface analog sensors with a CAN-FD network on a 12 V vehicle power bus, engineered to handle cold cranking, reverse battery polarity, jump-start voltages, and electrical transients.</p>
+    <p>Modular 12 V automotive ECU combining protected power management, analog sensor conditioning, and a CAN-FD physical-layer interface on a four-layer PCB.</p>
     <dl class="specs">
       <div>
-        <dt>12V Input Protection</dt>
-        <dd>P-channel MOSFET reverse-polarity protection paired with TVS-based surge and transient clamping plus a battery-voltage monitoring divider.</dd>
+        <dt>Power &amp; Protection</dt>
+        <dd>P-channel MOSFET reverse-polarity protection, TVS surge clamping, battery voltage monitoring, 5 V buck stage, and low-noise 3.3 V LDO.</dd>
       </div>
       <div>
-        <dt>Power Supply Rails</dt>
-        <dd>Automotive-grade high-voltage buck converter stepping 12 V down to a 5 V transceiver rail, followed by a low-noise 3.3 V LDO for the controller domain.</dd>
-      </div>
-      <div>
-        <dt>CAN-FD Interface</dt>
-        <dd>Physical-layer transceiver protected with dedicated CAN ESD clamping, common-mode choke filtering, and configurable split termination for noisy vehicle harnesses.</dd>
-      </div>
-      <div>
-        <dt>Analog &amp; PCB Layout</dt>
-        <dd>Two-stage analog RC filtering with input clamping ahead of MCU ADC pins; laid out on a 4-layer PCB in KiCad 10.0 with a continuous ground reference plane for EMC and signal integrity.</dd>
+        <dt>Bus &amp; PCB Layout</dt>
+        <dd>CAN-FD transceiver with ESD protection, common-mode choke, split termination, two-stage RC ADC filters, and a continuous GND plane in KiCad 10.0.</dd>
       </div>
     </dl>
     <ul class="tags">
@@ -570,7 +539,6 @@ footer {
       <li>CAN-FD PHY</li>
       <li>12V Surge &amp; Reverse Protection</li>
       <li>4-Layer PCB</li>
-      <li>Analog Signal Conditioning</li>
       <li>EMC-Conscious Layout</li>
     </ul>
   </article>
@@ -581,15 +549,11 @@ footer {
       <h3>Quad-Channel MOSFET Motor Driver Stage</h3>
       <span class="card-meta">Discrete Power Electronics | Thermal &amp; Grounding</span>
     </div>
-    <p>Four-channel low-side switching stage designed to drive brushed coreless motors from 3.3 V microcontroller PWM outputs while suppressing inductive turn-off spikes and switching noise.</p>
+    <p>Four-channel low-side MOSFET switching stage for 3.3 V PWM motor control with inductive spike suppression and separated power/signal grounds.</p>
     <dl class="specs">
       <div>
-        <dt>Switching &amp; Clamping</dt>
-        <dd>Logic-level N-channel MOSFETs paired with Schottky freewheeling flyback diodes placed adjacent to motor terminals to clamp inductive transients.</dd>
-      </div>
-      <div>
-        <dt>Gate Drive &amp; Grounding</dt>
-        <dd>Series gate resistors tuned to control turn-on slew rate and ringing, with copper thermal pours and separated power/signal ground return paths.</dd>
+        <dt>Protection &amp; Layout</dt>
+        <dd>Logic-level N-channel MOSFETs, Schottky freewheeling flyback diodes, tuned gate resistors, and dedicated copper thermal pours.</dd>
       </div>
     </dl>
     <ul class="tags">
@@ -602,13 +566,13 @@ footer {
 </section>
 
 <section id="experience" class="reveal">
-  <h2>Industry Experience &amp; Education</h2>
+  <h2>Industrial Experience</h2>
 
   <article class="card">
     <div class="card-spotlight"></div>
     <div class="card-header">
       <h3>Embedded Systems Intern | Whirlpool of India Pvt Ltd</h3>
-      <span class="card-meta">Jun 2026 to Jul 2026 | Puducherry</span>
+      <span class="card-meta">Jun 2026 – Jul 2026 | Puducherry</span>
     </div>
     <ul class="details">
       <li><strong>Hardware Timer Routines:</strong> Implemented interrupt-driven input capture using ESP32 hardware timers to measure digital frequency signals with microsecond resolution.</li>
@@ -620,8 +584,8 @@ footer {
   <article class="card">
     <div class="card-spotlight"></div>
     <div class="card-header">
-      <h3>Embedded Systems Intern | Atal Incubation Centre</h3>
-      <span class="card-meta">Jan 2026 to Apr 2026 | Puducherry</span>
+      <h3>Embedded Systems Intern | Atal Incubation Centre (AIC-PECF)</h3>
+      <span class="card-meta">Jan 2026 – Apr 2026 | Puducherry</span>
     </div>
     <ul class="details">
       <li><strong>Board Bring-Up:</strong> Flashed custom microcontroller boards, verified pin assignments, and tested peripheral communication interfaces on prototype hardware.</li>
@@ -629,6 +593,10 @@ footer {
       <li><strong>Actuator Interfacing:</strong> Tested stepper motor driver control signals (STEP/DIR) to validate stepping accuracy and thermal behavior during continuous operation.</li>
     </ul>
   </article>
+</section>
+
+<section id="academic" class="reveal">
+  <h2>Academic &amp; Technical Activities</h2>
 
   <article class="card">
     <div class="card-spotlight"></div>
@@ -639,7 +607,7 @@ footer {
     <p>Pondicherry University (Central University), Puducherry</p>
     <dl class="specs">
       <div>
-        <dt>Relevant Coursework</dt>
+        <dt>Core Coursework</dt>
         <dd>Embedded Systems, Microprocessors &amp; Microcontrollers, Digital Electronics, and Internet of Things (IoT).</dd>
       </div>
       <div>
@@ -648,21 +616,17 @@ footer {
       </div>
     </dl>
   </article>
-</section>
-
-<section id="achievements" class="reveal">
-  <h2>Competitions, Activities &amp; Research</h2>
 
   <article class="card">
     <div class="card-spotlight"></div>
     <div class="card-header">
-      <h3>Central University Technical Competitions &amp; UAV Hardware</h3>
-      <span class="card-meta">2026 | National &amp; University Events</span>
+      <h3>Central University Competitions, Hackathons &amp; UAV Workshops</h3>
+      <span class="card-meta">2026 | National &amp; Symposia Events</span>
     </div>
     <ul class="details">
-      <li><strong>Competition Winner:</strong> Won technical events at <strong>Sciverse 2026</strong> and <strong>Science Day 2026</strong> hosted at central university technical symposia.</li>
-      <li><strong>Hackathons &amp; Design Challenges:</strong> Competed in <strong>Smart India Hackathon (SIH) 2026</strong>, <strong>Ignite 2026</strong>, <strong>DE.SI.GN for E3</strong>, <strong>WAMS 2026</strong>, and <strong>Sciverse 2026</strong>, building rapid embedded prototypes under tight deadlines.</li>
-      <li><strong>UAV &amp; Drone Systems:</strong> Gained hands-on experience in multi-rotor drone design, airframe assembly, propulsion integration, and embedded flight electronics.</li>
+      <li><strong>Competition Wins:</strong> Won technical events at <strong>Sciverse 2026</strong> and <strong>Science Day 2026</strong> held at central university symposia.</li>
+      <li><strong>National Hackathons &amp; Design Events:</strong> Participated in <strong>Smart India Hackathon (SIH) 2026</strong>, <strong>Ignite 2026</strong>, <strong>DE.SI.GN for E3</strong>, <strong>WAMS 2026</strong>, and <strong>Sciverse 2026</strong>.</li>
+      <li><strong>UAV &amp; Drone Systems:</strong> Gained practical exposure to multi-rotor drone design, airframe assembly, and emerging UAV technologies through hands-on builds.</li>
     </ul>
     <ul class="tags">
       <li>Sciverse 2026 Winner</li>
@@ -677,20 +641,10 @@ footer {
   <article class="card">
     <div class="card-spotlight"></div>
     <div class="card-header">
-      <h3>Symmetric FR-4 Metamaterial Absorber for X-Band (8–10 GHz)</h3>
-      <span class="card-meta">WAMS 2026 Research Paper | CST Microwave Studio</span>
+      <h3>Research Paper: Symmetric FR-4 Metamaterial Absorber (X-Band)</h3>
+      <span class="card-meta">WAMS 2026 | CST Microwave Studio</span>
     </div>
-    <p>Designed and simulated a symmetric, polarization-insensitive FR-4 metamaterial absorber targeting X-band frequencies (8.0–10.0 GHz) for WAMS 2026, aimed at suppressing electromagnetic interference and radar reflections.</p>
-    <dl class="specs">
-      <div>
-        <dt>Simulation Performance</dt>
-        <dd>Achieves over 90% power absorption across the target X-band (peaking at 99.2%) via input impedance matching on a copper-backed FR-4 substrate.</dd>
-      </div>
-      <div>
-        <dt>EMC Relevance</dt>
-        <dd>Strengthens practical grounding in S-parameters, impedance matching, and planar shielding methods applicable to PCB-level EMI suppression.</dd>
-      </div>
-    </dl>
+    <p>Designed a symmetric FR-4-based metamaterial absorber for X-band (8–10 GHz) applications for <strong>WAMS 2026</strong>, achieving over 90% absorption (99.2% peak) for EMI and radar reflection suppression.</p>
     <ul class="tags">
       <li>WAMS 2026 Paper</li>
       <li>CST Microwave Studio</li>
@@ -730,7 +684,7 @@ footer {
       </ul>
     </div>
     <div class="skills-group">
-      <h3>Core Coursework &amp; EMC</h3>
+      <h3>Coursework &amp; EMC Fundamentals</h3>
       <ul>
         <li><strong>Academic Focus:</strong> Embedded Systems, Microprocessors &amp; Microcontrollers, Digital Electronics, IoT</li>
         <li><strong>RF &amp; EMC Tools:</strong> CST Microwave Studio, Ground Planes, Split Termination, Common-Mode Filtering</li>
